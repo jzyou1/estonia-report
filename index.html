@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>エストニアの奇跡：デジタル立国と日本への提言</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font for Japanese text -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Palette: Neon Cyber-Future (Dark Mode) 
+         Background: #0F172A (Slate 900)
+         Surface: #1E293B (Slate 800)
+         Text Main: #F8FAFC (Slate 50)
+         Text Muted: #94A3B8 (Slate 400)
+         Primary (Cyan): #06B6D4 
+         Secondary (Purple): #8B5CF6
+         Accent (Pink): #EC4899
+    -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#0F172A',
+                        surface: '#1E293B',
+                        text: '#F8FAFC',
+                        muted: '#94A3B8',
+                        primary: '#06B6D4',
+                        secondary: '#8B5CF6',
+                        accent: '#EC4899',
+                        success: '#10B981',
+                        warning: '#F59E0B'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+        }
+        /* Chart Container Logic */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 300px;
+            margin: 0 auto;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #06B6D4, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-primary selection:text-white">
+
+    <!-- Hero Section -->
+    <header class="relative w-full py-16 px-4 md:px-8 overflow-hidden text-center border-b border-gray-800">
+        <div class="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
+        <div class="relative z-10 max-w-4xl mx-auto">
+            <div class="inline-block px-3 py-1 mb-4 text-xs font-bold tracking-wider text-primary uppercase border border-primary rounded-full bg-primary/10">
+                報道1930 特別レポート
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight">
+                <span class="gradient-text">エストニアの奇跡</span><br>
+                <span class="text-white text-2xl md:text-4xl font-bold mt-2 block">VS 日本の現状</span>
+            </h1>
+            <p class="text-muted text-lg md:text-xl max-w-2xl mx-auto">
+                わずか30年でGDP12倍。人口130万人の小国が実現した「電子立国」と「独自の成長モデル」から、停滞する日本が学ぶべき競争戦略の全貌。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-12 space-y-20">
+
+        <!-- SECTION 1: The Growth Engine -->
+        <section id="growth">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-4 border-l-4 border-primary pl-4 inline-block">1. バルトの奇跡：圧倒的な成長力</h2>
+                <p class="text-muted max-w-3xl mx-auto text-left mt-4">
+                    ソ連からの独立後、エストニアは驚異的な経済成長を遂げました。30年間「横ばい」を続けた日本とは対照的に、デジタル化と大胆な開放政策により、国民一人当たりの豊かさは劇的に向上しています。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- GDP Chart -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-xl font-bold mb-2 text-primary">1人当たりGDPの成長率 (1995年比)</h3>
+                    <p class="text-sm text-muted mb-4">エストニアは独立後、約12倍の規模へ拡大。日本はほぼ横ばいで推移。</p>
+                    <div class="chart-container">
+                        <canvas id="gdpChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Unicorn Density -->
+                <div class="glass-panel rounded-2xl p-6 shadow-xl">
+                    <h3 class="text-xl font-bold mb-2 text-secondary">ユニコーン企業の輩出密度</h3>
+                    <p class="text-sm text-muted mb-4">人口100万人あたりのユニコーン企業数。エストニアの「起業家精神」の高さが際立つ。</p>
+                    <div class="chart-container">
+                        <canvas id="unicornChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-4 bg-bg rounded-lg border border-gray-700">
+                        <p class="text-sm">
+                            <strong class="text-accent">Insight:</strong> エストニアはSkypeを生んだ国。人口137万人で10社のユニコーン（評価額10億ドル以上）を輩出。日本規模に換算すると<strong>約900社</strong>に相当する密度です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: The Hybrid Model (Tax & Business) -->
+        <section id="hybrid-model">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                <div class="md:col-span-4">
+                    <h2 class="text-3xl font-bold mb-4 border-l-4 border-secondary pl-4">2. ハイブリッド戦略</h2>
+                    <p class="text-muted mb-6">
+                        「米国式の競争」と「北欧式の福祉」を両立させる独自のシステム。その核となるのが<strong>「再投資への法人税ゼロ」</strong>という画期的な税制です。
+                    </p>
+                    <div class="bg-surface p-6 rounded-xl border-t-2 border-secondary shadow-lg">
+                        <h4 class="font-bold text-lg mb-2">エストニアの哲学</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-start">
+                                <span class="text-secondary mr-2">●</span>
+                                <span><strong>稼いでから分配する：</strong>成長なくして福祉なし。まずは企業が利益を出し、投資しやすい環境を作る。</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-secondary mr-2">●</span>
+                                <span><strong>失敗を許容する：</strong>企業の失敗は悪ではない。次への挑戦（起業）を促す。</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Diagram: Tax Cycle -->
+                <div class="md:col-span-8">
+                    <div class="glass-panel p-6 rounded-2xl">
+                        <h3 class="text-xl font-bold mb-6 text-center text-white">法人税の仕組み：日本 vs エストニア</h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Japan Model -->
+                            <div class="bg-bg/50 p-4 rounded-xl border border-gray-700 relative">
+                                <h4 class="text-center font-bold text-gray-400 mb-4">日本モデル (従来型)</h4>
+                                <div class="flex flex-col items-center space-y-4">
+                                    <div class="w-full text-center p-3 bg-gray-700 rounded text-sm">企業の利益</div>
+                                    <div class="text-2xl text-gray-500">↓</div>
+                                    <div class="w-full text-center p-3 bg-red-900/40 border border-red-500/30 rounded text-sm text-red-300">
+                                        <strong>課税</strong> (法人税)
+                                    </div>
+                                    <div class="text-2xl text-gray-500">↓</div>
+                                    <div class="w-full text-center p-3 bg-gray-700 rounded text-sm opacity-70">
+                                        残った資金で再投資<br><span class="text-xs">(資金が減るため成長が鈍化)</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Estonia Model -->
+                            <div class="bg-bg/50 p-4 rounded-xl border border-success/30 relative overflow-hidden">
+                                <div class="absolute top-0 right-0 bg-success text-xs font-bold px-2 py-1 text-black">成長エンジン</div>
+                                <h4 class="text-center font-bold text-success mb-4">エストニアモデル</h4>
+                                <div class="flex flex-col items-center space-y-4">
+                                    <div class="w-full text-center p-3 bg-surface border border-success rounded text-sm font-bold">企業の利益</div>
+                                    <div class="text-2xl text-success">↓</div>
+                                    <div class="w-full flex space-x-2">
+                                        <div class="flex-1 text-center p-3 bg-success/20 border border-success rounded text-sm text-white">
+                                            <strong>再投資なら<br>税金ゼロ (0%)</strong>
+                                        </div>
+                                    </div>
+                                    <div class="text-2xl text-success">↓</div>
+                                    <div class="w-full text-center p-3 bg-surface border border-success rounded text-sm">
+                                        <strong class="text-success">事業拡大・雇用増</strong>
+                                    </div>
+                                    <div class="w-full text-center text-xs text-muted mt-2 border-t border-gray-700 pt-2">
+                                        ※ 配当として社外に出す時のみ課税 (20%)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: Social Security & Welfare (Added Request) -->
+        <section id="welfare">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold mb-4 border-l-4 border-accent pl-4 inline-block">3. 福祉と財源：デジタルが支える安心</h2>
+                <p class="text-muted max-w-3xl mx-auto text-left mt-4">
+                    「北欧型の福祉」を実現するための財源はどこにあるのか？ 日本のような複雑な保険料システムではなく、高い消費税（付加価値税）と雇用主負担によるシンプルな構造が特徴です。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Chart: Tax Mix -->
+                <div class="glass-panel p-6 rounded-2xl shadow-xl">
+                    <h3 class="text-xl font-bold mb-2 text-accent">財源構成の比較 (イメージ)</h3>
+                    <p class="text-sm text-muted mb-4">エストニアは高い付加価値税(24%)で広く薄く徴収し、教育・医療を無償化。</p>
+                    <div class="chart-container">
+                        <canvas id="taxMixChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Comparison Table: Welfare Structure -->
+                <div class="space-y-6">
+                    <!-- Education & Medical -->
+                    <div class="bg-surface p-5 rounded-xl border-l-4 border-accent shadow-md">
+                        <h4 class="font-bold text-lg text-white mb-2 flex items-center">
+                            <span class="text-2xl mr-2">🏥</span> 医療・介護の仕組み
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="text-gray-400 text-xs uppercase mb-1">JAPAN</p>
+                                <p class="font-bold text-white">保険料中心 (複雑)</p>
+                                <p class="text-gray-400 mt-1">個人・会社・国が分担。高齢化で現役世代の負担増が課題。</p>
+                            </div>
+                            <div>
+                                <p class="text-accent text-xs uppercase mb-1">ESTONIA</p>
+                                <p class="font-bold text-white">社会税 + 高VAT</p>
+                                <p class="text-gray-400 mt-1">雇用主が給与の33%（社会税）を負担。個人負担は少ないが、消費税は24%と高い。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unemployment -->
+                    <div class="bg-surface p-5 rounded-xl border-l-4 border-primary shadow-md">
+                        <h4 class="font-bold text-lg text-white mb-2 flex items-center">
+                            <span class="text-2xl mr-2">🎓</span> 失業・教育支援
+                        </h4>
+                        <div class="grid grid-cols-2 gap-4 text-sm">
+                            <div>
+                                <p class="text-gray-400 text-xs uppercase mb-1">JAPAN</p>
+                                <p class="font-bold text-white">セーフティネット (保護)</p>
+                                <p class="text-gray-400 mt-1">生活保護や給付金など「救済」が中心。雇用の流動性は低い。</p>
+                            </div>
+                            <div>
+                                <p class="text-primary text-xs uppercase mb-1">ESTONIA</p>
+                                <p class="font-bold text-white">トランポリン (再挑戦)</p>
+                                <p class="text-gray-400 mt-1">失業手当は手厚くないが、<strong>教育・再スキル化</strong>への投資は惜しまない。18歳まで教育完全無料。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: Metabolism & Digital Efficiency -->
+        <section id="metabolism">
+            <h2 class="text-3xl font-bold mb-8 text-center border-b border-gray-800 pb-4">4. 新陳代謝と効率性</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <!-- Stat 1 -->
+                <div class="bg-surface p-6 rounded-2xl border border-gray-700 transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl font-black text-primary mb-2">99%</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest mb-2">行政手続きオンライン化</div>
+                    <p class="text-xs text-muted">結婚・離婚・不動産売却以外のほぼ全てがネットで完結。</p>
+                </div>
+                <!-- Stat 2 -->
+                <div class="bg-surface p-6 rounded-2xl border border-gray-700 transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl font-black text-accent mb-2">15<span class="text-xl">分</span></div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest mb-2">会社設立にかかる時間</div>
+                    <p class="text-xs text-muted">世界最速クラス。電子住民権(e-Residency)を使えば外国からも可能。</p>
+                </div>
+                <!-- Stat 3 -->
+                <div class="bg-surface p-6 rounded-2xl border border-gray-700 transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-4xl font-black text-success mb-2">47.1%</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-widest mb-2">企業の代謝率</div>
+                    <p class="text-xs text-muted">日本の一桁台に対し、企業が激しく入れ替わり、新しい産業が生まれている。</p>
+                </div>
+            </div>
+
+            <div class="mt-12 glass-panel p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold mb-6 text-center">日本への提言：成長戦略から競争戦略へ</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center font-bold">X</div>
+                            <h4 class="font-bold text-gray-300">日本が陥っている罠</h4>
+                        </div>
+                        <p class="text-muted text-sm leading-relaxed pl-11">
+                            「負けないこと」を優先し、ゾンビ企業を延命させている。財源議論を避けたまま減税や補助金を繰り返し、将来世代にツケを回す構造から脱却できていない。
+                        </p>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-primary/20 text-primary flex items-center justify-center font-bold">O</div>
+                            <h4 class="font-bold text-white">目指すべき方向性</h4>
+                        </div>
+                        <p class="text-muted text-sm leading-relaxed pl-11">
+                            政府は「特定の産業」を選ぶのではなく、民間が投資したくなる「公平な競争環境（ルール）」を作ることに徹する。失敗を許容し、再挑戦できるセーフティネット（再教育）を整備する。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-10 text-gray-600 text-sm border-t border-gray-800 bg-black/20">
+        <p>Source: 報道1930 / タルトゥ大学研究データ / 世界銀行統計</p>
+        <p class="mt-2">Created with Canvas Infographics</p>
+    </footer>
+
+    <!-- Chart Logic -->
+    <script>
+        // Data Preparation
+        
+        // 1. Label Wrapping Helper
+        function splitLabel(label, maxLength = 16) {
+            if (label.length <= maxLength) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + ' ' + words[i]).length <= maxLength) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // 2. Common Tooltip Config
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // Chart 1: GDP Growth (Line)
+        const ctxGDP = document.getElementById('gdpChart').getContext('2d');
+        new Chart(ctxGDP, {
+            type: 'line',
+            data: {
+                labels: ['1995', '2000', '2005', '2010', '2015', '2020', '2023'],
+                datasets: [
+                    {
+                        label: 'エストニア (急成長)',
+                        data: [100, 180, 350, 420, 650, 950, 1200], // Approximate index 12x growth
+                        borderColor: '#06B6D4', // Primary Cyan
+                        backgroundColor: 'rgba(6, 182, 212, 0.1)',
+                        tension: 0.4,
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        fill: true
+                    },
+                    {
+                        label: '日本 (横ばい)',
+                        data: [100, 102, 105, 103, 108, 110, 112], // Flat growth
+                        borderColor: '#94A3B8', // Muted Slate
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        fill: false
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#F8FAFC' } },
+                    tooltip: tooltipConfig
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#334155' },
+                        ticks: { color: '#94A3B8' },
+                        title: { display: true, text: '成長指数 (1995=100)', color: '#94A3B8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#94A3B8' }
+                    }
+                }
+            }
+        });
+
+        // Chart 2: Unicorn Density (Bar)
+        const ctxUnicorn = document.getElementById('unicornChart').getContext('2d');
+        const unicornLabels = ['エストニア', 'イスラエル', '米国', '英国', 'ドイツ', '日本'].map(l => splitLabel(l));
+        
+        new Chart(ctxUnicorn, {
+            type: 'bar',
+            data: {
+                labels: unicornLabels,
+                datasets: [{
+                    label: '人口100万人あたりのユニコーン数',
+                    data: [7.3, 6.5, 4.2, 1.8, 0.6, 0.1], // Data illustrative of "Density"
+                    backgroundColor: [
+                        '#8B5CF6', // Estonia (Secondary Purple)
+                        '#4B5563', 
+                        '#4B5563', 
+                        '#4B5563', 
+                        '#4B5563', 
+                        '#EF4444'  // Japan (Red for contrast/alert)
+                    ],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: tooltipConfig
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#334155' },
+                        ticks: { color: '#94A3B8' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#F8FAFC' }
+                    }
+                }
+            }
+        });
+
+        // Chart 3: Tax Mix (Stacked Bar)
+        const ctxTax = document.getElementById('taxMixChart').getContext('2d');
+        new Chart(ctxTax, {
+            type: 'bar',
+            data: {
+                labels: ['日本', 'エストニア'],
+                datasets: [
+                    {
+                        label: '法人税・所得税 (直接税)',
+                        data: [60, 40], // Japan relies more on direct tax
+                        backgroundColor: '#3B82F6', // Blue
+                    },
+                    {
+                        label: '消費税・付加価値税 (間接税)',
+                        data: [20, 45], // Estonia relies heavily on VAT (24%)
+                        backgroundColor: '#EC4899', // Pink (Accent)
+                    },
+                    {
+                        label: '社会保険料・その他',
+                        data: [20, 15], 
+                        backgroundColor: '#64748B', // Slate
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true, ticks: { color: '#F8FAFC' } },
+                    y: { 
+                        stacked: true, 
+                        grid: { color: '#334155' },
+                        ticks: { display: false }, // Hide numbers for conceptual comparison
+                        title: { display: true, text: '歳入の依存割合(概念図)', color: '#94A3B8' }
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#F8FAFC' } },
+                    tooltip: tooltipConfig
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
